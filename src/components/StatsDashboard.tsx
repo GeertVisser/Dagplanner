@@ -78,18 +78,21 @@ export const StatsDashboard: React.FC<StatsDashboardProps> = ({
   }, [tasks, members]);
 
   // Determine current active leader / winner
-  const leaderInfo = useMemo(() => {
-    let topPoints = 0;
-    let winner: typeof memberStats[0] | null = null;
-    
-    memberStats.forEach((m) => {
-      if (m.points > topPoints) {
-        topPoints = m.points;
-        winner = m;
-      }
-    });
+  type MemberStat = (typeof memberStats)[number];
 
-    return { winner, topPoints };
+  // Determine current active leader / winner
+  const leaderInfo = useMemo<{ winner: MemberStat | null; topPoints: number }>(() => {
+    let bestMember: MemberStat | null = null;
+    let maxPoints = 0;
+
+    for (const member of memberStats) {
+      if (member.points > maxPoints) {
+        maxPoints = member.points;
+        bestMember = member;
+      }
+    }
+
+    return { winner: bestMember, topPoints: maxPoints };
   }, [memberStats]);
 
   // Aggregate stats on tasks often not completed ("welke taken vaak niet afgerond worden")

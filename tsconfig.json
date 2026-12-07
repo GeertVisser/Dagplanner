@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES2026",
+    "target": "ESNext",
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "module": "ESNext",
     "lib": [
-      "ES2026",
+      "ESNext",
       "DOM",
       "DOM.Iterable"
     ],

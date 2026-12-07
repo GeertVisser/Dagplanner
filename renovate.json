@@ -1,0 +1,73 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":timezone(Europe/Amsterdam)"
+  ],
+  "schedule": [
+    "before 7am on monday"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 7am on monday"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Groepeer React en React DOM samen met hun TypeScript-types",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ],
+      "groupName": "react"
+    },
+    {
+      "description": "Groepeer Vite en gerelateerde plugins",
+      "matchPackageNames": [
+        "vite",
+        "@vitejs/plugin-react",
+        "@tailwindcss/vite",
+        "tailwindcss"
+      ],
+      "groupName": "vite-and-tailwind"
+    },
+    {
+      "description": "Groepeer TypeScript en Node/Express types",
+      "matchPackageNames": [
+        "typescript",
+        "tsx",
+        "@types/node",
+        "@types/express",
+        "esbuild"
+      ],
+      "groupName": "tooling-and-types"
+    },
+    {
+      "description": "Minor en patch updates van devDependencies automatisch mergen (als checks slagen)",
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Major updates van kritieke runtime-pakketten apart houden voor handmatige review",
+      "matchPackageNames": [
+        "@google/genai",
+        "express",
+        "motion"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    }
+  ]
+}
