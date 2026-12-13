@@ -6,12 +6,12 @@
     ":timezone(Europe/Amsterdam)"
   ],
   "schedule": [
-    "before 7am on monday"
+    "before 7am on friday"
   ],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
-      "before 7am on monday"
+      "before 7am on friday"
     ]
   },
   "packageRules": [
